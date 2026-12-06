@@ -1,0 +1,40 @@
+esphome:
+  name: mitsubishi-ac
+  friendly_name: mitsubishi-ac
+
+esp32:
+  board: airm2m_core_esp32c3
+  framework:
+    type: arduino
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ap:
+    ssid: "Mitsubishi-AC-Setup"
+
+captive_portal:
+
+binary_sensor:
+  - platform: gpio
+    id: boot_button
+    pin:
+      number: GPIO9
+      mode: INPUT_PULLUP
+      inverted: true
+
+esp32_improv:
+  authorizer: boot_button
+
+remote_transmitter:
+  pin: GPIO8
+  carrier_duty_percent: 50%
+
+climate:
+  - platform: mitsubishi
+    name: "mitsubishi-ac"
