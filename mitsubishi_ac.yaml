@@ -1,6 +1,7 @@
 esphome:
   name: mitsubishi-ac
   friendly_name: mitsubishi-ac
+  name_add_mac_suffix: true
 
 esp32:
   board: airm2m_core_esp32c3
@@ -15,8 +16,7 @@ ota:
   - platform: esphome
 
 wifi:
-  ap:
-    ssid: "Mitsubishi-AC-Setup"
+  ap: {}
 
 captive_portal:
 
@@ -37,4 +37,4 @@ remote_transmitter:
 
 climate:
   - platform: mitsubishi
-    name: "mitsubishi-ac"
+    name: None
