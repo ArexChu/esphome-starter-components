@@ -41,10 +41,10 @@ sensor:
     variant: AHT20
     address: 0x38
     temperature:
-      name: "房间温度"
+      name: "Room Temperature"
       id: room_temperature
     humidity:
-      name: "房间湿度"
+      name: "Room Humidity"
       id: room_humidity
     update_interval: 60s
 
