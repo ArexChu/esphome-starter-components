@@ -31,6 +31,23 @@ binary_sensor:
 esp32_improv:
   authorizer: boot_button
 
+i2c:
+  sda: GPIO6
+  scl: GPIO7
+  scan: true
+
+sensor:
+  - platform: aht10
+    variant: AHT20
+    address: 0x38
+    temperature:
+      name: "房间温度"
+      id: room_temperature
+    humidity:
+      name: "房间湿度"
+      id: room_humidity
+    update_interval: 60s
+
 remote_transmitter:
   pin: GPIO8
   carrier_duty_percent: 50%
@@ -38,3 +55,4 @@ remote_transmitter:
 climate:
   - platform: mitsubishi
     name: None
+    sensor: room_temperature
